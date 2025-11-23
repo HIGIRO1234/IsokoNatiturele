@@ -1,0 +1,51 @@
+version: "3.8"
+services:
+  backend:
+    build: ./Backend
+    container_name: backend_service
+    ports:
+      - "3000:3000"
+    environment:
+      - DBCONNECTION=mongodb+srv://mugishaprince395:AQw9RX7QPV8uwI3q@cluster0.ohfq1ok.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
+      - PORT=3000
+      - SECRETKEY=isokonatirele
+      - CLOUDINARY_CLOUD_NAME=dj8qcrl4s
+      - CLOUDINARY_API_KEY=221913511769195
+      - CLOUDINARY_API_SECRET=svymmHH7c7s76pZdhSWM8aFOEec
+      - FLW_PUBLIC_KEY=FLWPUBK_TEST-3d111aca5fd313a5f692128a33a278b8-X
+      - FLW_SECRET_KEY=FLWSECK_TEST-85163df06198d6f34b4800a16b324867-X
+      - FLW_ENCRYPTION_KEY=FLWSECK_TEST7953f567f0be
+      - FLW_BASE_URL=https://api.flutterwave.com/v3
+      - CALLBACK_URL=http://localhost:3000/api/order/flw-webhook
+      - PRODUCTCODE=PC-93536bec1b
+      - FRONTENDCONNECTIONS=http://localhost:8080,http://localhost:8081,http://localhost:8082
+
+  admin_frontend:
+    build: ./AdminFrontend
+    container_name: admin_frontend_service
+    ports:
+      - "8080:80"
+    environment:
+      - VITE_API_URL=/api
+    depends_on:
+      - backend
+
+  customer_frontend:
+    build: ./customerFrontend
+    container_name: customer_frontend_service
+    ports:
+      - "8081:80"
+    environment:
+      - VITE_API_BASE_URL=/api
+    depends_on: 
+      - backend
+  
+  seller_frontend:
+    build: ./SellerFrontend
+    container_name: seller_frontend_service
+    ports:
+      - "8082:80"
+    environment:
+      - VITE_API_CONNECTION=/api
+    depends_on: 
+      - backend
